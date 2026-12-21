@@ -1,8 +1,6 @@
 import { memo, useCallback, useEffect, type FC } from "react";
 import {
   Center,
-  Dialog,
-  Portal,
   Spinner,
   useDisclosure,
   Wrap,
@@ -11,6 +9,7 @@ import {
 
 import { UserCard } from "../organisms/user/UserCard";
 import { useAllUsers } from "../../hooks/useAllUsers";
+import { UserDetailModal } from "../organisms/user/UserDetailModal";
 
 export const UserManagement: FC = memo(() => {
   const { open, onOpen, onClose } = useDisclosure();
@@ -42,18 +41,7 @@ export const UserManagement: FC = memo(() => {
           ))}
         </Wrap>
       )}
-      <Dialog.Root open={open} onOpenChange={(e) => !e.open && onClose()}>
-        <Portal>
-          <Dialog.Backdrop />
-          <Dialog.Positioner>
-            <Dialog.Content>
-              <Dialog.Body>
-                <p>テスト</p>
-              </Dialog.Body>
-            </Dialog.Content>
-          </Dialog.Positioner>
-        </Portal>
-      </Dialog.Root>
+      <UserDetailModal open={open} onClose={onClose} />
     </>
   );
 });
