@@ -18,7 +18,6 @@ export const UserManagement: FC = memo(() => {
   const { getUsers, loading, users } = useAllUsers();
   const { onSelectUser, selectedUser } = useSelectUsers();
   const { loginUser } = useLoginUser();
-  console.log(loginUser);
 
   useEffect(() => {
     getUsers();
@@ -52,7 +51,13 @@ export const UserManagement: FC = memo(() => {
           ))}
         </Wrap>
       )}
-      <UserDetailModal user={selectedUser} open={open} onClose={onClose} />
+      <UserDetailModal
+        key={selectedUser?.id}
+        user={selectedUser}
+        open={open}
+        isAdmin={loginUser?.isAdmin}
+        onClose={onClose}
+      />
     </>
   );
 });
