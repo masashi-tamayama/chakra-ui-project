@@ -1,4 +1,4 @@
-import { memo, useEffect, useState, type ChangeEvent, type FC } from "react";
+import { memo, useState, type ChangeEvent, type FC } from "react";
 import {
   CloseButton,
   Dialog,
@@ -24,14 +24,7 @@ export const UserDetailModal: FC<Props> = memo((props) => {
   const [username, setUsername] = useState(user?.username ?? "");
   const [name, setName] = useState(user?.name ?? "");
   const [email, setEmail] = useState(user?.email ?? "");
-  const [phone, setPhone] = useState("");
-
-  useEffect(() => {
-    setUsername(user?.username ?? "");
-    setName(user?.name ?? "");
-    setEmail(user?.email ?? "");
-    setPhone(user?.phone ?? "");
-  }, [user]);
+  const [phone, setPhone] = useState(user?.phone ?? "");
 
   const onChangeUserName = (e: ChangeEvent<HTMLInputElement>) =>
     setUsername(e.target.value);
