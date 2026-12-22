@@ -10,16 +10,23 @@ import {
 import { UserCard } from "../organisms/user/UserCard";
 import { useAllUsers } from "../../hooks/useAllUsers";
 import { UserDetailModal } from "../organisms/user/UserDetailModal";
+import { useSelectUsers } from "../../hooks/useSelectUsers";
 
 export const UserManagement: FC = memo(() => {
   const { open, onOpen, onClose } = useDisclosure();
   const { getUsers, loading, users } = useAllUsers();
+  const { onSelectUser, selectedUser } = useSelectUsers();
 
   useEffect(() => {
     getUsers();
   }, [getUsers]);
 
-  const onClickUser = useCallback(() => onOpen(), [onOpen]);
+  const onClickUser = useCallback(
+    (id: number) => {
+      onSelectUser({ id, users, onOpen });
+    },
+    [users, onSelectUser, onOpen],
+  );
 
   return (
     <>
@@ -32,6 +39,7 @@ export const UserManagement: FC = memo(() => {
           {users.map((user) => (
             <WrapItem key={user.id}>
               <UserCard
+                id={user.id}
                 imageUrl={`https://picsum.photos/seed/${user.id}/260`}
                 userName={user.username}
                 fullName={user.name}
@@ -41,7 +49,7 @@ export const UserManagement: FC = memo(() => {
           ))}
         </Wrap>
       )}
-      <UserDetailModal open={open} onClose={onClose} />
+      <UserDetailModal user={selectedUser} open={open} onClose={onClose} />
     </>
   );
 });
